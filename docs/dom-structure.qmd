@@ -28,23 +28,25 @@ flowchart LR
 
 ## ページ全体の構造
 
-正規化後の HTML は大きく 3 つの領域を持ちます。ページタイトル（`h1`）は目次の対象外です。
+正規化後の HTML は大きく3つの領域（ナビゲーション／本文／`script`）を持ちます。ページタイトル（`h1`）は目次の対象外です。
 
 ```{mermaid}
 flowchart TB
     subgraph BODY[body]
         direction TB
         NAV[nav.navbar<br/>サイト共通ナビ]
-        TOC[div#toc<br/>入れ子目次]
-        MAIN[main]
-        subgraph MAIN_IN[main 内]
+        subgraph MAIN[main]
+            direction TB
+            TOC[div#toc<br/>入れ子目次]
             H1[h1.title<br/>ページタイトル]
             H2[h2<br/>section 見出し]
             H3[h3<br/>subsection]
             H4[h4<br/>さらに深い見出し]
             H2B[h2<br/>次のセクション]
+            TOC ~~~ H1 ~~~ H2 ~~~ H3 ~~~ H4 ~~~ H2B
         end
         SCRIPT[script<br/>site_libs 各種]
+        NAV ~~~ MAIN ~~~ SCRIPT
     end
 ```
 
@@ -60,7 +62,7 @@ flowchart LR
     H["見出し: 節: なぜ階層を揃えるのか"] --> SLUG["romanize_slug → na_wo_erunoka"]
     PREFIX --> ID["docs-templates-md-advanced-na_wo_erunoka"]
     SLUG --> ID
-    ID --> ATTR["id=\"docs-templates-md-advanced-na_wo_erunoka\"<br/>data-anchor-id=\"docs-templates-md-advanced-na_wo_erunoka\""]
+    ID --> ATTR["id='docs-templates-md-advanced-na_wo_erunoka'<br/>data-anchor-id='docs-templates-md-advanced-na_wo_erunoka'"]
 ```
 
 実際の HTML は以下のようになります。
@@ -123,7 +125,7 @@ harmonize はリンクを 3 段階のフォールバックで解決します。
 
 ```{mermaid}
 flowchart TD
-    FRAG["href=\"#フラグメント\""] --> A{"idMap に一致?"}
+    FRAG["href='#フラグメント'"] --> A{"idMap に一致?"}
     A -- はい --> R1["#finalId"]
     A -- いいえ --> B{"見出しテキストと一致?"}
     B -- はい --> R1
@@ -142,8 +144,8 @@ flowchart TD
 
 ```{mermaid}
 flowchart LR
-    A["docs/index.html の<br/>href=\"templates/md/advanced.html#節: なぜ階層を揃えるのか\""] --> B["advanced.html の idMap/textMap"]
-    B --> C["href=\"templates/md/advanced.html#docs-templates-md-advanced-na_wo_erunoka\""]
+    A["docs/index.html の<br/>href='templates/md/advanced.html#節: なぜ階層を揃えるのか'"] --> B["advanced.html の idMap/textMap"]
+    B --> C["href='templates/md/advanced.html#docs-templates-md-advanced-na_wo_erunoka'"]
 ```
 
 ## 画像参照の統一

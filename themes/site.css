@@ -12,6 +12,12 @@
   --font-ui: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
     "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* Mermaid: subgraph（cluster）の背景色とラベル色。Bootstrap既定の
+     --lightest は濃いスレート色で文字が埋もれ、ラベル色の青も薄い
+     ノード背景に対してコントラスト不足（3.5〜3.9:1）のため上書きする */
+  --mermaid-fg-color--lightest: #eef2f7;
+  --mermaid-fg-color--lighter: #adb5bd;
+  --mermaid-label-fg-color: #1c65b5;
 }
 
 html,
@@ -107,8 +113,19 @@ body {
 /* ==== コンテンツ枠（罫線の無い本文カラム） ==== */
 #quarto-document-content {
   margin: 36px auto 64px;
+  /* グリッドアイテムの min-width: auto は min-content（横長SVG等）を下限として
+     列幅を超えて溢れるため、縮小できるようにする */
+  min-width: 0;
   max-width: 980px;
   padding: 0 clamp(16px, 3vw, 28px);
+}
+
+/* 狭い画面では本文カラム（最大980px）がビューポート幅を超えて横溢れするため、
+   グリッド領域幅に合わせて縮小する（広い画面ではカラムを広く保つ） */
+@media (max-width: 1240px) {
+  #quarto-document-content {
+    width: 100%;
+  }
 }
 
 /* ==== タイトルブロック ==== */
