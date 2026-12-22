@@ -642,3 +642,11 @@ LP（`index.qmd` / `themes/lp.css`）を [moji-code](https://watanabe3tipapa.git
 - 構成もEditor PEに倣い、ヒーロー→なぜ統合するのか（Why/What/How）→できること→最短ルート→Colab→テンプレートライブラリ→このサイトの読み方 の順へ再編した。テンプレート件数は同期済みスナップショットと一致する5区分（QMD 15 / Markdown 14 / AsciiDoc 5 / Dashboard 10 / MDV 2）で表記する。
 - PandocのHTMLブロック内では4スペース字下げがコードブロック化するため、本文HTMLは字下げなしで記述する（実装時に検知して修正済み）。
 - 検証: `quarto render index.qmd` 成功、headless Chromeで撮影しレイアウト崩れが無いことを確認した。`npm run build:all` は未実施（パイプライン自体の変更は無いため次回ビルド時に確認する）。
+
+## Phase 22: サイト共通テーマを Quarto Editor PE へ寄せる
+
+日付: 2026-12-22。LP（Home）だけ新デザインが適用され、他ページがブルータリストテーマのままだった不整合を解消した。
+
+- `themes/site.css` を姉妹ツール Quarto Editor PE のデザイン（ダークナビバー #212529 / 青アクセント #2780e3 / 方眼紙背景 / 白カードと細罫線 / 軟色コードブロック）へ全面改訂した。LP専用CSS（themes/lp.css）は従来のまま重ねる。
+- 対象は全ページ（docs 配下のチュートリアル・テンプレート一覧・各テンプレートページ、adoc-pages を含む）。`format: dashboard` のページは従来どおりテーマを継承しない。
+- 検証: `quarto render` でサイト全体をビルドし、LP・チュートリアル・テンプレート一覧を headless Chrome で撮影して崩れが無いことを確認した。
