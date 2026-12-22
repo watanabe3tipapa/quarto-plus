@@ -15,13 +15,13 @@ format:
 <a href="docs/index.html">Docs</a>
 <a href="docs/reference/colab-guide.html">Colab Guide</a>
 </nav>
-<span class="lp2-tag">v0.3.3 · md / qmd / adoc</span>
+<span class="lp2-tag">v0.3.4 · md / qmd / adoc</span>
 </div>
 </header>
 
 <main class="lp2">
 
-<p class="lp2-eyebrow">MULTI-FORMAT QUARTO PIPELINE · v0.3.3</p>
+<p class="lp2-eyebrow">MULTI-FORMAT QUARTO PIPELINE · v0.3.4</p>
 
 <h1>書くときは自由。届けるときは、ひとつに。</h1>
 

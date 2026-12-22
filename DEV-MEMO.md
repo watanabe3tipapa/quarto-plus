@@ -633,3 +633,12 @@ LP（`index.qmd` / `themes/lp.css`）を [moji-code](https://watanabe3tipapa.git
 - LP 判定は `:has()` セレクタに依存（Chrome 105+ / Safari 15.4+ / Firefox 121+ 以降で動作）
 
 
+
+## Phase 21: LPデザインを Quarto Editor PE へ寄せる + v0.3.4
+
+日付: 2026-12-22。姉妹ツール Quarto Editor PE のLPデザイン（ダークマストヘッド・青アクセント・方眼紙背景・カード群・軟緑コールアウト）を本リポジトリのLPへ移植し、版数を更新した。
+
+- LP専用CSS `themes/lp.css` を新設し、index.qmd のみに読み込む。サイト共通のブルータリストテーマ（themes/site.css）は他ページのまま維持する。
+- 構成もEditor PEに倣い、ヒーロー→なぜ統合するのか（Why/What/How）→できること→最短ルート→Colab→テンプレートライブラリ→このサイトの読み方 の順へ再編した。テンプレート件数は同期済みスナップショットと一致する5区分（QMD 15 / Markdown 14 / AsciiDoc 5 / Dashboard 10 / MDV 2）で表記する。
+- PandocのHTMLブロック内では4スペース字下げがコードブロック化するため、本文HTMLは字下げなしで記述する（実装時に検知して修正済み）。
+- 検証: `quarto render index.qmd` 成功、headless Chromeで撮影しレイアウト崩れが無いことを確認した。`npm run build:all` は未実施（パイプライン自体の変更は無いため次回ビルド時に確認する）。

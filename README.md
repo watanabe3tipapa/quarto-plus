@@ -5,7 +5,7 @@
 quarto-plus は、`.md` / `.qmd` / `.adoc` で書かれたドキュメントを単一の静的サイトへ統合し、検証済みの HTML として出力する Quarto ベースのパイプラインツールです。実用に使える雛形（テンプレートライブラリ）、Colab 上で Quarto を動かす実践ガイドも同梱しています。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-v0.3.3-blue.svg)](https://github.com/watanabe3tipapa/quarto-plus/releases)
+[![Version](https://img.shields.io/badge/version-v0.3.4-blue.svg)](https://github.com/watanabe3tipapa/quarto-plus/releases)
 [![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-live-blue.svg)](https://watanabe3tipapa.github.io/quarto-plus/)
 [![GitHub](https://img.shields.io/github/issues/watanabe3tipapa/quarto-plus.svg)](https://github.com/watanabe3tipapa/quarto-plus/issues)
 
