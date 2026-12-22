@@ -3,73 +3,182 @@ title: "quarto-plus"
 format:
   html:
     toc: false
+    css: [themes/lp.css]
 ---
 
-<header class="lp-masthead">
-  <span class="lp-brand">quarto-plus</span>
-  <span class="lp-tag">v0.3.3 · md / qmd / adoc</span>
+<header class="hero lp2-masthead">
+<div class="lp2-masthead__inner">
+<span class="lp2-brand">quarto-plus</span>
+<nav class="lp2-navlinks" aria-label="主要ナビゲーション">
+<a href="docs/tutorial.html">Tutorial</a>
+<a href="docs/templates/index.html">Templates</a>
+<a href="docs/index.html">Docs</a>
+<a href="docs/reference/colab-guide.html">Colab Guide</a>
+</nav>
+<span class="lp2-tag">v0.3.3 · md / qmd / adoc</span>
+</div>
 </header>
 
-<div class="hero">
-  <h1 class="hero-title">quarto-plus</h1>
-  <p class="hero-subtitle">
-    `.md` / `.qmd` / `.adoc` を横断する quarto ベースのドキュメント統合パイプライン
-  </p>
-  <div class="hero-cta">
-    <a class="btn" href="docs/tutorial.html">チュートリアル</a>
-    <a class="btn btn-ghost" href="docs/templates/index.html">テンプレート一覧</a>
-    <a class="btn btn-ghost" href="docs/dom-structure.html">DOM 構造の解説</a>
-  </div>
+<main class="lp2">
+
+<p class="lp2-eyebrow">MULTI-FORMAT QUARTO PIPELINE · v0.3.3</p>
+
+<h1>書くときは自由。届けるときは、ひとつに。</h1>
+
+<p class="lp2-lead">
+quarto-plus は、`.md` / `.qmd` / `.adoc` を横断する quarto ベースのドキュメント統合パイプラインです。
+書き手は得意なフォーマットで書き、読み手には一貫したサイトとして届けます。
+</p>
+
+<div class="lp2-cta">
+<a class="lp2-btn lp2-btn--primary" href="docs/tutorial.html">チュートリアルから始める →</a>
+<a class="lp2-btn lp2-btn--outline" href="docs/templates/index.html">テンプレートライブラリ</a>
 </div>
 
-<nav class="lp-nav">
-  <a href="docs/tutorial.html">Tutorial</a>
-  <a href="docs/templates/index.html">Templates</a>
-  <a href="docs/index.html">Docs</a>
-  <a href="docs/reference/colab-guide.html">Colab Guide</a>
-</nav>
+<ul class="lp2-proof">
+<li>md / qmd / adoc 横断</li>
+<li>見出しIDの正規化</li>
+<li>リンク検証</li>
+<li>GitHub Pages 自動デプロイ</li>
+</ul>
 
-## Colab で Quarto をはじめる
-
-環境構築なしで Quarto を試したい場合は、次のボタンから**自分の Google Colab** で Quarto テンプレートノートブックを開けます。ノートブック内のセルを順に実行するだけで、`.qmd` / `.ipynb` の作成・レンダリングをブラウザ上で体験できます。
-
-<div class="colab-open">
-  [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/watanabe3tipapa/quarto-plus/blob/main/colab/quarto-colab.ipynb)
+<div class="lp2-pipeline" aria-label="パイプライン">
+<span class="lp2-pipe-step">adoc → html</span>
+<span class="lp2-pipe-arrow">+</span>
+<span class="lp2-pipe-step">quarto render</span>
+<span class="lp2-pipe-arrow">→</span>
+<span class="lp2-pipe-step">merge</span>
+<span class="lp2-pipe-arrow">→</span>
+<span class="lp2-pipe-step">harmonize</span>
+<span class="lp2-pipe-arrow">→</span>
+<span class="lp2-pipe-step">asset-sync</span>
+<span class="lp2-pipe-arrow">→</span>
+<span class="lp2-pipe-step">validate</span>
+<span class="lp2-pipe-arrow">→</span>
+<span class="lp2-pipe-step">dist/</span>
 </div>
 
-詳しい手順は [Google Colab で Quarto を使いまくる完全ガイド](docs/reference/colab-guide.html) を参照してください。
+<section class="lp2-section">
+<h2>なぜ、ひとつのサイトに統合するのか</h2>
+<p>フォーマットが散らばると、見出しID・目次・アセット参照のルールが揃わず、公開時にリンク切れやID衝突が起きます。quarto-plus は、その揃え直しを公開時に一括で引き受けます。</p>
+<div class="lp2-callout">
+<strong>WHY</strong>
+<p>書き手ごとにフォーマットが違うと、読み手へ届ける段で不統一が生じます。</p>
+<strong>WHAT</strong>
+<p>見出しIDを正規化し、目次を付けます。画像を集約し、リンクを検証します。</p>
+<strong>HOW</strong>
+<p><code>npm run build:all</code> の一発で、検証済みのサイトを <code>dist/</code> へ出力します。</p>
+</div>
+</section>
 
-## このサイトの読み方
+<section class="lp2-section">
+<h2>できること</h2>
+<div class="lp2-cards">
+<article class="lp2-card">
+<p class="lp2-card__label">WRITE</p>
+<h3>任意フォーマットで書く</h3>
+<p>`.md` / `.qmd` / `.adoc` で執筆します。シンプルな文書は `.md`、拡張を活かす文書は `.qmd`、ブロック表現を活かす文書は `.adoc` に使い分けます。</p>
+</article>
+<article class="lp2-card">
+<p class="lp2-card__label">NORMALIZE</p>
+<h3>散らばる見出しを揃える</h3>
+<p>harmonize が見出しIDを <code>pagePrefix-&lt;slug&gt;</code> に正規化します。</p>
+</article>
+<article class="lp2-card">
+<p class="lp2-card__label">TOC</p>
+<h3>ページに目次を付ける</h3>
+<p><code>h2..h6</code> から入れ子の <code>#toc</code> を生成します。</p>
+</article>
+<article class="lp2-card">
+<p class="lp2-card__label">ASSETS</p>
+<h3>画像を集める</h3>
+<p>asset-sync が画像を <code>assets/&lt;sha&gt;-&lt;name&gt;</code> に集約し、参照を書き換えます。</p>
+</article>
+<article class="lp2-card">
+<p class="lp2-card__label">VALIDATE</p>
+<h3>リンク切れを防ぐ</h3>
+<p>validate が同一ページ・クロスページのアンカーとファイルを検査します。</p>
+</article>
+<article class="lp2-card">
+<p class="lp2-card__label">PUBLISH</p>
+<h3>公開する</h3>
+<p>GitHub Actions が GitHub Pages へ自動デプロイします。</p>
+</article>
+</div>
+</section>
 
-このサイトは「**チュートリアル → テンプレート → 仕様**」の順で読むと全体像が掴めます。
+<section class="lp2-section">
+<h2>最短ルート</h2>
+<p>はじめての方は、この4ステップから。むずかしい設定はありません。</p>
+<ol class="lp2-steps">
+<li><span class="lp2-step-num">1</span><div><h3>フォーマットを選んで書く</h3><p>文書の性質に合わせて `.md` / `.qmd` / `.adoc` を使い分けます。</p></div></li>
+<li><span class="lp2-step-num">2</span><div><h3>ビルドする</h3><p><code>npm run build:all</code> で検証済みのサイトを生成します。</p></div></li>
+<li><span class="lp2-step-num">3</span><div><h3>確認する</h3><p><code>dist/</code> の出力と検証結果を確認します。</p></div></li>
+<li><span class="lp2-step-num">4</span><div><h3>公開する</h3><p>GitHub Actions が GitHub Pages へ自動デプロイします。</p></div></li>
+</ol>
+<pre><code>$ npm run build:all
+# adoc → html / quarto render → merge → harmonize → asset-sync → validate → dist/</code></pre>
+</section>
 
-1. [チュートリアル](docs/tutorial.html) — パイプラインの全体像と使い方を10分で理解する
-2. [テンプレートライブラリ](docs/templates/index.html) — 実用に使える `.qmd` / `.md` / `.adoc` の文書雛形から目的の型を選ぶ
-3. [DOM 構造の解説](docs/dom-structure.html) — 見出しID・目次・リンク・画像の正規化ルールの詳細仕様
+<section class="lp2-section">
+<h2>Colab で Quarto をはじめる</h2>
+<div class="lp2-panel">
+<p>環境構築なしで Quarto を試せます。下のボタンから自分の Google Colab でテンプレートノートブックを開き、セルを順に実行してください。`.qmd` / `.ipynb` の作成・レンダリングをブラウザ上で体験できます。</p>
+<p><a href="https://colab.research.google.com/github/watanabe3tipapa/quarto-plus/blob/main/colab/quarto-colab.ipynb"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"></a></p>
+<p>詳しい手順は <a href="docs/reference/colab-guide.html">Google Colab で Quarto を使いまくる完全ガイド</a> を参照してください。</p>
+</div>
+</section>
 
-## テンプレートライブラリ
+<section class="lp2-section">
+<h2>テンプレートライブラリ</h2>
+<p>手順書・API仕様・議事録・リリースノートなど、コピーして使える文書の型をフォーマット別に揃えています。</p>
+<div class="lp2-cards">
+<article class="lp2-card">
+<p class="lp2-card__label">QMD</p>
+<p class="lp2-card__count">15型</p>
+<p>手順書 / API仕様 / 設計メモ / FAQ / 調査ノート</p>
+</article>
+<article class="lp2-card">
+<p class="lp2-card__label">MARKDOWN</p>
+<p class="lp2-card__count">14型</p>
+<p>議事録 / リリースノート / 障害報告 / 用語集</p>
+</article>
+<article class="lp2-card">
+<p class="lp2-card__label">ASCIIDOC</p>
+<p class="lp2-card__count">5型</p>
+<p>手順書 / API仕様 / チートシート</p>
+</article>
+<article class="lp2-card">
+<p class="lp2-card__label">DASHBOARD</p>
+<p class="lp2-card__count">10型</p>
+<p>Quarto Dashboard のレイアウト雛形</p>
+</article>
+<article class="lp2-card">
+<p class="lp2-card__label">MDV</p>
+<p class="lp2-card__count">2型</p>
+<p>チャート・KPIカード・テーブルを持つ自己完結形式</p>
+</article>
+</div>
+<p>全文書型の一覧は <a href="docs/templates/index.html">テンプレートカタログ</a> を参照してください。</p>
+</section>
 
-手順書・API仕様・議事録・リリースノートなど、**コピーして使える文書の型**をフォーマット別に揃えています。
+<section class="lp2-section">
+<h2>このサイトの読み方</h2>
+<p>「チュートリアル → テンプレート → 仕様」の順で読むと全体像が掴めます。</p>
+<ol>
+<li><a href="docs/tutorial.html">チュートリアル</a> — パイプラインの全体像と使い方を10分で理解します</li>
+<li><a href="docs/templates/index.html">テンプレートライブラリ</a> — 実用に使える雛形から目的の型を選びます</li>
+<li><a href="docs/dom-structure.html">DOM 構造の解説</a> — 見出しID・目次・リンク・画像の正規化ルールの詳細仕様を案内します</li>
+</ol>
+<p>参考として、別系統の仕組みや外部環境での活用法もまとめています。</p>
+<ul>
+<li><a href="docs/reference/colab-guide.html">Google Colab で Quarto を使いまくる完全ガイド</a> — Colab 上で Quarto CLI をインストールし `.qmd` / `.ipynb` をレンダリングする実践テクニック集です</li>
+<li>MDV（`.mdv`）— パイプラインとは別系統の仕組みです。Markdown 単体でチャート・KPI カード・テーブルを持つ自己完結 HTML/PDF を生成します（常用しません）。詳細は <a href="docs/reference/mdv.html">MDV とは（参考）</a> を参照してください。</li>
+</ul>
+</section>
 
-| フォーマット | 収録数 | 例 |
-|---|---|---|
-| `.qmd` | 15型 | 手順書 / API仕様 / 設計メモ / FAQ / 調査ノート |
-| `.md` | 14型 | 議事録 / リリースノート / 障害報告 / 用語集 |
-| `.adoc` | 5型 | 手順書 / API仕様 / チートシート |
+<footer class="lp2-footer">
+<p>quarto-plus · MIT License · <a href="docs/tutorial.html">チュートリアル</a> · <a href="docs/templates/index.html">テンプレートライブラリ</a> · <a href="docs/dom-structure.html">DOM 構造の解説</a></p>
+</footer>
 
-参考として、別系統の仕組みや外部環境での活用法もまとめています。
-
-- [Google Colab で Quarto を使いまくる完全ガイド](docs/reference/colab-guide.html) — Colab 上で Quarto CLI をインストールし `.qmd` / `.ipynb` をレンダリングする実践テクニック集
-- **MDV（`.mdv`）** — パイプラインとは別系統の仕組みです。Markdown 単体でチャート・KPI カード・テーブルを持つ自己完結 HTML/PDF を生成するものです（常用しません）。詳細は [MDV とは（参考）](docs/reference/mdv.html) を参照してください。
-
-全文書型の一覧は [テンプレートカタログ](docs/templates/index.html) を参照してください。
-
-## パイプライン
-
-```
-adoc → html ─┐
-              ├→ merge → harmonize → asset-sync → validate → dist/
-quarto render ┘
-```
-
-`npm run build:all` の一発で、検証済みのサイトが `dist/` に出力されます。詳細は [チュートリアル](docs/tutorial.html) と [DOM 構造の解説](docs/dom-structure.html) で確認できます。
+</main>

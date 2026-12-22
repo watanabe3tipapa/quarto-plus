@@ -1,0 +1,388 @@
+/* LP専用テーマ — Quarto Editor PE のランディングページデザインへ寄せる。
+   サイト共通テーマ（themes/site.css）の上に重ね、LPだけをEditor PE風にする。 */
+
+html body:has(#quarto-document-content .hero) #quarto-document-content {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background-color: #ffffff;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(33, 37, 41, 0.045) 0, rgba(33, 37, 41, 0.045) 1px, transparent 1px, transparent 5mm),
+    repeating-linear-gradient(90deg, rgba(33, 37, 41, 0.045) 0, rgba(33, 37, 41, 0.045) 1px, transparent 1px, transparent 5mm);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+    "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+  color: #212529;
+}
+
+#quarto-document-content .lp2 {
+  --lp2-primary: #2780e3;
+  --lp2-primary-dark: #1c65b5;
+  --lp2-dark: #212529;
+  --lp2-muted: #6c757d;
+  --lp2-line: #dee2e6;
+  --lp2-soft: #f8f9fa;
+  margin: 0 auto;
+  max-width: 1080px;
+  padding: 0 clamp(16px, 3vw, 32px) 72px;
+}
+
+#quarto-document-content .lp2 p,
+#quarto-document-content .lp2 li {
+  color: #212529;
+  line-height: 1.75;
+}
+
+#quarto-document-content .lp2 p a,
+#quarto-document-content .lp2 li a {
+  border-bottom: none;
+  color: var(--lp2-primary);
+  font-weight: 600;
+  padding: 0;
+  text-decoration: none;
+}
+
+#quarto-document-content .lp2 p a:hover,
+#quarto-document-content .lp2 li a:hover {
+  background: none;
+  color: var(--lp2-primary-dark);
+  text-decoration: underline;
+}
+
+/* ---------- マストヘッド（ダークバー） ---------- */
+#quarto-document-content .lp2-masthead {
+  background: #212529;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+  margin: 0 0 clamp(30px, 4vw, 52px);
+  padding: 12px clamp(18px, 3vw, 34px);
+}
+
+#quarto-document-content .lp2-masthead__inner {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 24px;
+  margin: 0 auto;
+  max-width: 1080px;
+}
+
+#quarto-document-content .lp2-brand {
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+#quarto-document-content .lp2-navlinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-left: auto;
+}
+
+#quarto-document-content .lp2-navlinks a {
+  border-bottom: none;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.88rem;
+  font-weight: 500;
+  padding: 0;
+  text-decoration: none;
+}
+
+#quarto-document-content .lp2-navlinks a:hover {
+  background: none;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+#quarto-document-content .lp2-tag {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.85);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  padding: 3px 10px;
+}
+
+/* ---------- ヒーロー ---------- */
+#quarto-document-content .lp2-eyebrow {
+  color: var(--lp2-primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  margin: 0 0 14px;
+}
+
+#quarto-document-content .lp2 h1 {
+  color: var(--lp2-dark);
+  display: block;
+  font-size: clamp(1.85rem, 4.2vw, 2.85rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.22;
+  margin: 0 0 18px;
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+#quarto-document-content .lp2-lead {
+  color: #212529;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  margin: 0 0 26px;
+  max-width: 42em;
+}
+
+#quarto-document-content .lp2-cta {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 22px;
+}
+
+#quarto-document-content .lp2 a.lp2-btn {
+  border: 1px solid var(--lp2-primary);
+  border-bottom: 1px solid var(--lp2-primary);
+  border-radius: 6px;
+  display: inline-block;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 10px 20px;
+  text-decoration: none;
+}
+
+#quarto-document-content .lp2 a.lp2-btn--primary {
+  background: var(--lp2-primary);
+  color: #ffffff;
+}
+
+#quarto-document-content .lp2 a.lp2-btn--primary:hover {
+  background: var(--lp2-primary-dark);
+  border-color: var(--lp2-primary-dark);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+#quarto-document-content .lp2 a.lp2-btn--outline {
+  background: #ffffff;
+  color: var(--lp2-primary-dark);
+}
+
+#quarto-document-content .lp2 a.lp2-btn--outline:hover {
+  background: var(--lp2-soft);
+  color: var(--lp2-primary-dark);
+  text-decoration: none;
+}
+
+#quarto-document-content .lp2-proof {
+  color: #495057;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  gap: 8px 18px;
+  list-style: none;
+  margin: 0 0 34px;
+  padding: 0;
+}
+
+#quarto-document-content .lp2-proof li::before {
+  color: #198754;
+  content: "✓ ";
+  font-weight: 700;
+}
+
+/* ---------- パイプラインストリップ ---------- */
+#quarto-document-content .lp2-pipeline {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+
+#quarto-document-content .lp2-pipe-step {
+  background: #ffffff;
+  border: 1px solid var(--lp2-line);
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(16, 42, 51, 0.06);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 10px 14px;
+}
+
+#quarto-document-content .lp2-pipe-arrow {
+  color: var(--lp2-muted);
+  font-weight: 700;
+}
+
+/* ---------- セクション ---------- */
+#quarto-document-content .lp2-section {
+  margin-top: 56px;
+}
+
+#quarto-document-content .lp2-section h2 {
+  background: none;
+  border: none;
+  color: var(--lp2-dark);
+  display: block;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0 0 14px;
+  padding: 0;
+}
+
+#quarto-document-content .lp2-section h2::before {
+  display: none;
+}
+
+#quarto-document-content .lp2-section p {
+  margin: 0 0 14px;
+  max-width: 46em;
+}
+
+#quarto-document-content .lp2-callout {
+  background: #d1e7dd;
+  border: none;
+  border-left: 4px solid #198754;
+  border-radius: 6px;
+  color: #0f5132;
+  margin: 20px 0;
+  padding: 16px 20px;
+}
+
+#quarto-document-content .lp2-callout strong {
+  display: block;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+
+#quarto-document-content .lp2-callout p {
+  color: #0f5132;
+  margin: 0 0 12px;
+}
+
+#quarto-document-content .lp2-callout p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- カード ---------- */
+#quarto-document-content .lp2-cards {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  margin: 20px 0;
+}
+
+#quarto-document-content .lp2-card {
+  background: #ffffff;
+  border: 1px solid var(--lp2-line);
+  border-radius: 8px;
+  padding: 18px 20px;
+}
+
+#quarto-document-content .lp2-card__label {
+  color: var(--lp2-primary);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin: 0 0 8px;
+}
+
+#quarto-document-content .lp2-card h3 {
+  color: var(--lp2-dark);
+  font-size: 1rem;
+  margin: 0 0 8px;
+}
+
+#quarto-document-content .lp2-card p {
+  color: #495057;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+#quarto-document-content .lp2-card__count {
+  color: var(--lp2-primary-dark);
+  font-size: 1.9rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+/* ---------- 手順ステップ ---------- */
+#quarto-document-content .lp2-steps {
+  list-style: none;
+  margin: 18px 0;
+  padding: 0;
+}
+
+#quarto-document-content .lp2-steps li {
+  align-items: flex-start;
+  display: flex;
+  gap: 14px;
+  margin: 0 0 16px;
+}
+
+#quarto-document-content .lp2-step-num {
+  align-items: center;
+  background: var(--lp2-primary);
+  border-radius: 50%;
+  color: #ffffff;
+  display: inline-flex;
+  flex-shrink: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  height: 28px;
+  justify-content: center;
+  width: 28px;
+}
+
+#quarto-document-content .lp2-steps h3 {
+  color: var(--lp2-dark);
+  font-size: 0.98rem;
+  margin: 2px 0 4px;
+}
+
+#quarto-document-content .lp2-steps p {
+  color: #495057;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* ---------- パネル / コード ---------- */
+#quarto-document-content .lp2-panel {
+  background: var(--lp2-soft);
+  border: 1px solid var(--lp2-line);
+  border-radius: 8px;
+  margin: 20px 0;
+  padding: 20px 22px;
+}
+
+#quarto-document-content .lp2 pre {
+  background: var(--lp2-soft);
+  border: 1px solid var(--lp2-line);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+
+#quarto-document-content .lp2 pre code {
+  font-size: 0.86rem;
+}
+
+#quarto-document-content .lp2-footer {
+  border-top: 1px solid var(--lp2-line);
+  color: var(--lp2-muted);
+  font-size: 0.82rem;
+  margin-top: 64px;
+  padding-top: 18px;
+}
+
+@media (max-width: 640px) {
+  #quarto-document-content .lp2-navlinks {
+    margin-left: 0;
+  }
+}
