@@ -109,7 +109,7 @@ npm install
 npm run build:all
 ```
 
-ビルド結果は `dist/` に出力されます。
+ビルドは結果を `dist/` に出力します。
 
 ビルドの概念図（ツールの流れ）:
 
@@ -134,7 +134,7 @@ quarto render ┘
 
 ## テンプレート（実用雛形）
 
-`docs/templates/` に 34 種類の雛形を同梱しています。雛形はそのままコピーして内容を差し替えるだけで利用できます。一覧は[テンプレートカタログ](https://watanabe3tipapa.github.io/quarto-plus/docs/templates/index.html)で確認してください。
+`docs/templates/` と `adoc/templates/` に計 46 種類の雛形を同梱しています。雛形はそのままコピーして内容を差し替えるだけで使います。一覧は[テンプレートカタログ](https://watanabe3tipapa.github.io/quarto-plus/docs/templates/index.html)で確認してください。
 
 | フォーマット | 収録数 | 例 |
 |---|---|---|
