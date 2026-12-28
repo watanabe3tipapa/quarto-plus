@@ -82,7 +82,7 @@ quarto-plus は書き手の選択を尊重し、公開時に見出し ID・目�
 | ツール | 必要バージョン | 確認コマンド |
 |---|---:|---|
 | Quarto | >= 1.3 | `quarto --version` |
-| Node.js | >= 20 | `node --version` |
+| Node.js | >= 22 | `node --version` |
 | Asciidoctor（`.adoc` を使う場合） | >= 2.0 | `asciidoctor --version` |
 | Git | 任意（デプロイ・貢献時） | `git --version` |
 

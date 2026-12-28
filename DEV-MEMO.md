@@ -650,3 +650,11 @@ LP（`index.qmd` / `themes/lp.css`）を [moji-code](https://watanabe3tipapa.git
 - `themes/site.css` を姉妹ツール Quarto Editor PE のデザイン（ダークナビバー #212529 / 青アクセント #2780e3 / 方眼紙背景 / 白カードと細罫線 / 軟色コードブロック）へ全面改訂した。LP専用CSS（themes/lp.css）は従来のまま重ねる。
 - 対象は全ページ（docs 配下のチュートリアル・テンプレート一覧・各テンプレートページ、adoc-pages を含む）。`format: dashboard` のページは従来どおりテーマを継承しない。
 - 検証: `quarto render` でサイト全体をビルドし、LP・チュートリアル・テンプレート一覧を headless Chrome で撮影して崩れが無いことを確認した。
+
+## Phase 23: パイプライン通し検証（ホスト／sbx VM 両方で build:all 成功）
+
+日付: 2026-12-28。`npm run build:all` をホストと Docker Sandboxes のmicroVMの両方で実行し、通しで成功することを確認した（従来は `quarto render` 単体の確認のみだった）。
+
+- ホスト: asciidoctor（brew）と Python 依存（jupyter / pyyaml / matplotlib / pandas / numpy、`pip install --user`）を導入して `build:all` 成功。validate OK（53ページ）、validate-doc-types OK（19テンプレート）、dist 173ファイル。
+- sbx VM（使い捨てサンドボックス `qep-buildall` に本リポジトリをマウント）: apt で nodejs / npm / asciidoctor / python3 一式と Quarto 1.11.9（.deb）を導入し、`build:all` 成功（検証結果はホストと同一）。検証後にサンドボックスは削除した。
+- 検出した前提条件の不備を是正: 内部ツール `tools/lib/glob.mjs` が `fs.glob`（Node 22〜）を使うため、Node 20 では `build:adoc` が動かない。チュートリアルの前提条件を「Node.js 22 以降」へ改め、Asciidoctor（build:all 時）と Python 依存（Dashboard チャンク実行時）を明記した。README の前提条件表も >= 22 へ合わせた。
