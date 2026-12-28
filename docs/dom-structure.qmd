@@ -50,11 +50,11 @@ flowchart TB
     end
 ```
 
-`#toc` は `main` 直下（無ければ `body` 先頭）に挿入され、`h2` を最上位とする入れ子リストで生成されます。
+`#toc` は `main` 直下（無ければ `body` 先頭）に挿入し、`h2` を最位とする入れ子リストで生成します。
 
 ## 見出しIDの規約
 
-すべての見出し `h2..h6` は「ページプレフィックス + slug」の一意な ID を持ちます。ID は要素の `id` と `data-anchor-id` の両方に設定されます（`data-anchor-id` は quarto の AnchorJS が参照する属性）。
+すべての見出し `h2..h6` は「ページプレフィックス + slug」の一意な ID を持ちます。ID は要素の `id` と `data-anchor-id` の両方に設定します（`data-anchor-id` は quarto の AnchorJS が参照する属性）。
 
 ```{mermaid}
 flowchart LR
@@ -83,7 +83,7 @@ slug の生成ルールは次のとおりです。
 
 ## 目次（#toc）の入れ子構造
 
-目次は `h2` を深さ0として、`h3` 以上は1段深い `<ul>` にネストされます。`h2` を飛ばして `h4` が現れた場合も、直前の親にネストされます。
+目次は `h2` を深さ0として、`h3` 以上は1段深い `<ul>` にネストします。`h2` を飛ばして `h4` が現れた場合も、直前の親にネストします。
 
 ```{mermaid}
 flowchart TB
@@ -150,7 +150,7 @@ flowchart LR
 
 ## 画像参照の統一
 
-画像は内容ハッシュ名で `assets/` に集約され、ページの深さに応じた相対パスで参照されます。
+画像を内容ハッシュ名で `assets/` に集約し、ページの深さに応じた相対パスで参照します。
 
 ```html
 <!-- dist/docs/index.html（1階層下） -->
@@ -169,7 +169,7 @@ flowchart LR
 
 ## 実物を確認する
 
-テンプレートライブラリで実 DOM を確認できます。
+テンプレートライブラリで実 DOM を確認します。
 
 - [テンプレートライブラリ](templates/index.html)
 - [応用マークダウン（md）](templates/md/advanced.html)

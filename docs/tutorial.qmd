@@ -60,7 +60,7 @@ npm install
 npm run build:all
 ```
 
-内部では次の順に処理されます。
+内部では次の順に処理します。
 
 1. `.adoc` を asciidoctor で HTML化
 2. `quarto render` で `.md / .qmd` を生成
@@ -80,7 +80,7 @@ python3 -m http.server 8000 -d dist
 
 ## 手順5: GitHub Pages に公開
 
-`.github/workflows/pages.yml` が用意されています。`main` に push すると自動でビルド・デプロイされます。
+`.github/workflows/pages.yml` が用意されています。`main` に push すると自動でビルド・デプロイします。
 
 - GitHub リポジトリの **Settings → Pages** で「Source: GitHub Actions」を選択
 - `_quarto.yml` の `site-url` を自身の URL に更新

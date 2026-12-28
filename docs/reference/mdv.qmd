@@ -2,7 +2,7 @@
 title: "MDV（Markdown Data & Visualization）とは"
 ---
 
-MDV（Markdown Data & Visualization）は、[drasimwagan/mdv](https://github.com/drasimwagan/mdv) が提供する**オープンソースの Markdown スーパーセット**です。1 つの `.mdv` ファイル（コモンマーク + 4 つの拡張）から、チャート・KPI カード・テーブルを含む**セルフコンテナの HTML / PDF** を生成できます。
+MDV（Markdown Data & Visualization）は、[drasimwagan/mdv](https://github.com/drasimwagan/mdv) が提供する**オープンソースの Markdown スーパーセット**です。1 つの `.mdv` ファイル（コモンマーク + 4 つの拡張）から、チャート・KPI カード・テーブルを含む**セルフコンテナの HTML / PDF** を生成します。
 
 これは quarto-plus のパイプライン（`.qmd` / `.md` / `.adoc`）とは**別系統**の仕組みです。quarto-plus では**常用しません**が、Markdown 単体でレポートやダッシュボードを独立に作りたい場合の**参考**として、`.mdv` の存在と導入手順をここに記します。
 
@@ -50,7 +50,7 @@ node packages/mdv-cli/dist/index.js version
 
 ### 1. front-matter（任意）
 
-YAML でタイトル・テーマ・名前付きデータセット・名前付きスタイルを指定できます。
+YAML でタイトル・テーマ・名前付きデータセット・名前付きスタイルを指定します。
 
 ```yaml
 ---

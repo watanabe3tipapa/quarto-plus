@@ -47,7 +47,7 @@ os.environ["PATH"] = f"{INSTALL_DIR}/bin:{os.environ.get('PATH','')}"
 
 ## 2. `.qmd` を Colab で書いてレンダリングする
 
-Colab 上でテキストセルやファイル書き込みで `.qmd` を作成し、`quarto render` で HTML / PDF / docx に変換できます。
+Colab 上でテキストセルやファイル書き込みで `.qmd` を作成し、`quarto render` で HTML / PDF / docx に変換します。
 
 ### サンプル: Colab セル内で .qmd を作成して HTML 出力
 
@@ -83,7 +83,7 @@ plt.show()
 
 ## まとめ
 
-Colab 上で Quarto を使えば、コード・出力・解説を一括管理できます。
+Colab 上で Quarto を使えば、コード・出力・解説を一括管理します。
 '''
 
 with open("/content/report.qmd", "w", encoding="utf-8") as f:
@@ -104,7 +104,7 @@ for f in glob.glob("/content/report*"):
 
 ## 3. `.ipynb` を Quarto でレンダリングする
 
-Colab で作成したノートブック（`.ipynb`）も Quarto で美しいドキュメントに変換できます。
+Colab で作成したノートブック（`.ipynb`）も Quarto で美しいドキュメントに変換します。
 
 ### 既存のノートブックをレンダリング
 
@@ -166,7 +166,7 @@ with open("_quarto.yml", "w", encoding="utf-8") as f:
 ```
 
 ::: {.callout-tip}
-出力された `_site` フォルダを Google Drive に保存しておくと、静的サイトとして GitHub Pages にデプロイできます。
+出力された `_site` フォルダを Google Drive に保存しておくと、静的サイトとして GitHub Pages にデプロイします。
 :::
 
 ## 5. Google Drive と連携して永続化する
@@ -191,7 +191,7 @@ os.chdir(work_dir)
 
 ## 6. quarto-colab 拡張機能で "Open in Colab" バッジを追加
 
-Quarto ドキュメントから Jupyter Notebook を出力する際、**quarto-colab** 拡張機能を使うと "Open in Colab" バッジを自動付与できます。
+Quarto ドキュメントから Jupyter Notebook を出力する際、**quarto-colab** 拡張機能を使うと "Open in Colab" バッジを自動付与します。
 
 | 機能 | 内容 |
 |---|---|
@@ -249,7 +249,7 @@ filters:
 
 ### 用例 1: 政府統計（e-Stat）データを分析してレポート化（graph-tutorial 流）
 
-[graph-tutorial](https://github.com/watanabe3tipapa/graph-tutorial) は「e-Stat の人口データを収集し、グラフを都度生成する」EBPM（証拠に基づく政策立案）パイプラインです。同じ発想を Colab の 1 ノートブックにまとめられます。API アプリ ID（`ESTAT_APP_ID`）は e-Stat の [API サイト](https://www.e-stat.go.jp/api/) で無料登録できます。
+[graph-tutorial](https://github.com/watanabe3tipapa/graph-tutorial) は「e-Stat の人口データを収集し、グラフを都度生成する」EBPM（証拠に基づく政策立案）パイプラインです。同じ発想を Colab の 1 ノートブックにまとめられます。API アプリ ID（`ESTAT_APP_ID`）は e-Stat の [API サイト](https://www.e-stat.go.jp/api/) で無料登録します。
 
 ```text
 # e-Stat 統計データ API（graph-tutorial と同一の statsDataId を使用）
@@ -308,7 +308,7 @@ with open("report.qmd", "w", encoding="utf-8") as f:
 ```
 
 ::: {.callout-tip}
-グラフは先に PNG として出力してから `.qmd` に埋め込む方式にしています。これなら Quarto 側で Python セルを実行する必要がなく、jupyter カーネルなしでもスムーズに render できます。
+グラフは先に PNG として出力してから `.qmd` に埋め込む方式にしています。これなら Quarto 側で Python セルを実行する必要がなく、jupyter カーネルなしでもスムーズに render します。
 :::
 
 ### 用例 2: ブログ記事をサイト化して公開（nb-quarto-blog 流）
@@ -340,7 +340,7 @@ categories: [data-science, visualization, tutorial]
 
 ### 用例 3: ダッシュボード生成（dashboard テンプレート流）
 
-quarto-plus が同梱する [dashboard テンプレート](../templates/dashboard/overview.html) のような `format: dashboard` を使うと、KPI カードやタブ構成のダッシュボードを HTML 1 ファイルで出力できます。Python セルを実行する場合、Quarto が Jupyter カーネルを起動するため、必要に応じて導入します。
+quarto-plus が同梱する [dashboard テンプレート](../templates/dashboard/overview.html) のような `format: dashboard` を使うと、KPI カードやタブ構成のダッシュボードを HTML 1 ファイルで出力します。Python セルを実行する場合、Quarto が Jupyter カーネルを起動するため、必要に応じて導入します。
 
 ````text
 # （必要なら）Quarto の Python 実行に jupyter を導入
@@ -376,7 +376,7 @@ Path("dash.qmd").write_text(dash, encoding="utf-8")
 
 ### 用例 4: 拡張（Lua フィルタ / post-render）付きプロジェクトをビルド（okf-seedling 流）
 
-[okf-seedling](https://github.com/watanabe3tipapa/okf-seedling) は `.qmd` を書くだけで人間用 HTML と機械用 OKF バンドルを並行生成・検証するプロジェクトで、`_extensions/` の Lua フィルタと `post-render` スクリプト（Node.js）を使います。フォーマット拡張を伴うプロジェクトも Colab でそのままビルドできます。
+[okf-seedling](https://github.com/watanabe3tipapa/okf-seedling) は `.qmd` を書くだけで人間用 HTML と機械用 OKF バンドルを並行生成・検証するプロジェクトで、`_extensions/` の Lua フィルタと `post-render` スクリプト（Node.js）を使います。フォーマット拡張を伴うプロジェクトも Colab でそのままビルドします。
 
 ```text
 !git clone https://github.com/watanabe3tipapa/okf-seedling.git
@@ -404,7 +404,7 @@ PATH が通っていない可能性があります。以下で明示的にパス
 
 ### Q: ipynb レンダリング時に "language key missing" エラー
 
-Colab で作成したノートブックの kernelspec に `language` キーがない場合があります。以下で修正できます。
+Colab で作成したノートブックの kernelspec に `language` キーがない場合があります。以下で修正します。
 
 ```text
 import json
