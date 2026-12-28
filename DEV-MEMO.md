@@ -658,3 +658,7 @@ LP（`index.qmd` / `themes/lp.css`）を [moji-code](https://watanabe3tipapa.git
 - ホスト: asciidoctor（brew）と Python 依存（jupyter / pyyaml / matplotlib / pandas / numpy、`pip install --user`）を導入して `build:all` 成功。validate OK（53ページ）、validate-doc-types OK（19テンプレート）、dist 173ファイル。
 - sbx VM（使い捨てサンドボックス `qep-buildall` に本リポジトリをマウント）: apt で nodejs / npm / asciidoctor / python3 一式と Quarto 1.11.9（.deb）を導入し、`build:all` 成功（検証結果はホストと同一）。検証後にサンドボックスは削除した。
 - 検出した前提条件の不備を是正: 内部ツール `tools/lib/glob.mjs` が `fs.glob`（Node 22〜）を使うため、Node 20 では `build:adoc` が動かない。チュートリアルの前提条件を「Node.js 22 以降」へ改め、Asciidoctor（build:all 時）と Python 依存（Dashboard チャンク実行時）を明記した。README の前提条件表も >= 22 へ合わせた。
+
+## Phase 24: v0.3.5 バンプ
+
+日付: 2026-12-28。姉妹ツール群の一斉バンプに合わせ、パッチを1つ上げた。Phase 21（LPデザイン寄せ）・Phase 22（サイト共通テーマの寄せ）・Phase 23（パイプライン通し検証）に加え、ドキュメント本文の能動態化と前提条件（Node 22以上等）の是正を含む。
