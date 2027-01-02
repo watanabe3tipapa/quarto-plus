@@ -731,3 +731,22 @@ LP（`index.qmd` / `themes/lp.css`）を [moji-code](https://watanabe3tipapa.git
 - 版数参照箇所を更新: `package.json` / `package-lock.json`、`README.md` / `README_en.md` のバッジ、LP マストヘッドと eyebrow。
 - GitHub Actions の Quarto セットアップを Q1 用 `quarto-actions/setup@v2` から q2 2.0.56 の直接インストール（`checksums.sha256` 検証つき）へ差し替え、Python 依存に `ipykernel install --user`（絶対パス kernelspec）を追加。`QUARTO_PYTHON` は不要になったため除去。
 - 残課題（Phase 25 記載の README 前提条件・チュートリアル・Colab ノートブックの旧表記、LP の Q-2-9 警告抑制）は次期版以降の作業とする。
+
+## Phase 28: Quarto Editor PE 連携の再検証（v0.4.0 時点）
+
+日付: 2027-01-02。姉妹ツール Quarto Editor PE との連携を再検証した。点検は PE 側の公式スクリプト `scripts/sync-quarto-plus.mjs --check` と `scripts/check-sister-repos.mjs` を使用した。
+
+### 検出された不整合と是正
+
+1. テンプレート同期ドリフト: `qmd/api-schema.qmd`（Phase 25 の `Item[]` コードスパン化）が PE 同梱スナップショット未反映だった。PE 側で同期スクリプトを実行し `MANIFEST.json` の `sourceCommit` を `fa1849c` へ更新（PE ワーキングツリーで未コミット）。
+2. 版数表記のずれ2件: PE `LandingPage.jsx` の姉妹カード（quarto-pe `0.0.10`→`0.0.11`、quarto-plus `0.3.5`→`0.4.0`）と、quarto-dsh `site/brothers/index.qmd` の版数行（同内容）を更新。是正後 `check-sister-repos` は全41チェック PASS（exit 0）。
+
+### 連携の現況（問題なしと確認できた点）
+
+- テンプレート件数・ファイル一覧・USAGE の区分表記（QMD 15 / Markdown 14 / AsciiDoc 5 / Dashboard 10 / MDV 2）は一致。
+- デザイン同期（Phase 21〜22 のダークナビ・青アクセント `#2780e3`）は両リポジトリに残存。
+- 両ツールとも Cloudflare Pages を配信先に持ち、PE は `wrangler pages deploy`、plus は `dist/` 静的出力で検証済み（Phase 25）。
+
+### Quarto バージョンの非対称性（要認識）
+
+- PE のレンダリング経路は Quarto 1 前提（`server/quarto-api.js` の `quarto render`、Colab ブリッジの quarto-cli 1.11.9 固定）。テンプレート同梱物には影響しないが、本プロジェクトの `_quarto.yml`（`quarto-required: "^2"`）をプロジェクトごと PE で開くと Quarto 1 側に拒否される。PE 側で Q2 へ追随するかどうかは PE の判断事項として残す。
