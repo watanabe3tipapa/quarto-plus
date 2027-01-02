@@ -80,7 +80,7 @@ AsciiDoc のブロック構文を活用する型の雛形です。出力を `ado
 
 MDV の導入手順・書き方・制約は [MDV とは（参考）](../reference/mdv.html) を参照してください。また、`.mdv` と `.qmd` の使い分けは [.mdv と .qmd の詳細比較](../reference/mdv-qmd-comparison.html) を参照してください。
 
-## その他の参考（Colab）
+## Colab 向けテンプレート（運用の参考）
 
 Colab 環境向けのテンプレートです。次のボタンで**自分の Google Colab** にノートブックを開き、セルを実行するだけで Quarto のビルドを体験します。
 

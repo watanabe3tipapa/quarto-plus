@@ -2,20 +2,43 @@
 title: "quarto-plus ドキュメント"
 ---
 
-このサイトは `.md / .qmd / .adoc` を横断する quarto-plus パイプラインのドキュメントです。
+このサイトは `.md / .qmd / .adoc` を横断する quarto-plus パイプラインのドキュメントです。内容は次の4つの領域に分かれます。このページが全体の入口です。
 
-## トピック
+## 1. はじめる（学習導線）
 
-- [テンプレートライブラリ](templates/index.html) — コピーして使える実用雛形の一覧
-- [クイックスタート](tutorial.html) — はじめ方のチュートリアル
-- [DOM構造の解説](dom-structure.html) — harmonize が正規化する DOM 構造の全体像・見出しID・目次・リンク解決・画像参照
-- [Google Colab で Quarto を使いまくる完全ガイド](reference/colab-guide.html) — Colab 上で Quarto CLI を使う実践テクニック集（参考）
-- [MDV とは（参考）](reference/mdv.html) — 別系統の仕組み .mdv の紹介・導入手順（参考）
-- [.mdv と .qmd の詳細比較](reference/mdv-qmd-comparison.html) — 設計思想・構文・機能の比較（参考）
-- [Cloudflare Pages へのデプロイ検証](reference/cloudflare-pages.html) — Pages ビルド設定、Jupyter カーネルと Marimo の親和性検証（参考）
-- [ノート形式の長期保存検証](reference/note-format-persistence.html) — marimo `.py` / `.ipynb` / `.qmd` の保存性・差分・相互変換の実測（参考）
+1. [クイックスタート](tutorial.html) — 前提条件から文書の追加、初回ビルド、公開までの手順
+2. [DOM構造の解説](dom-structure.html) — harmonize が正規化する DOM 構造・見出しID・目次・リンク解決・画像参照の仕様
 
-## 機能
+初めての方はこの順で読むと、パイプライン全体像が掴めます。
+
+## 2. 雛形ライブラリ
+
+[テンプレートライブラリ](templates/index.html) に、コピーして使える実用雛形を揃えています（計46種）。
+
+| フォーマット | 件数 | 入口 |
+|---|---:|---|
+| `.qmd` | 15 | [基本形](templates/qmd/basic.html) |
+| `.md` | 14 | [基本形](templates/md/basic.html) |
+| `.adoc` | 5 | [基本形](../adoc-pages/templates/basic.html) |
+| `format: dashboard` | 10 | [KPI オーバービュー](templates/dashboard/overview.html) |
+| `.mdv`（参考） | 2 | [基本形](templates/mdv/basic.mdv) |
+
+## 3. 運用と検証（検証レポート）
+
+環境への展開や形式の長期保存について、実際に測定した検証レポートです。
+
+- [Cloudflare Pages へのデプロイ検証](reference/cloudflare-pages.html) — Pages ビルド設定、Jupyter カーネルと Marimo の親和性検証
+- [ノート形式の長期保存検証](reference/note-format-persistence.html) — marimo `.py` / `.ipynb` / `.qmd` の保存性・差分・相互変換・堅牢性の実測
+- [Google Colab で Quarto を使いまくる完全ガイド](reference/colab-guide.html) — Colab 上で Quarto CLI を使う実践テクニック集
+
+## 4. 参考（別系統）
+
+本体パイプラインとは別系統の仕組みに関する参考資料です。
+
+- [MDV とは](reference/mdv.html) — `.mdv` の紹介・導入手順
+- [.mdv と .qmd の詳細比較](reference/mdv-qmd-comparison.html) — 設計思想・構文・機能の比較
+
+## 仕組みの要点
 
 ### 見出しIDの統一
 
@@ -31,4 +54,4 @@ title: "quarto-plus ドキュメント"
 
 ## まとめ
 
-詳細は [DOM構造の解説](dom-structure.html) を参照してください。
+読む順番は「チュートリアル → DOM構造の解説 → テンプレートライブラリ → 運用と検証」です。詳細な仕様は [DOM構造の解説](dom-structure.html) を参照してください。

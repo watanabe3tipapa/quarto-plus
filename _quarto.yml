@@ -20,6 +20,34 @@ website:
         text: Templates
       - href: docs/index.html
         text: Docs
+  sidebar:
+    style: docked
+    title: "目次"
+    contents:
+      - section: "はじめる"
+        contents:
+          - href: docs/tutorial.html
+            text: "チュートリアル"
+          - href: docs/dom-structure.html
+            text: "仕様 — DOM構造の解説"
+      - section: "雛形ライブラリ"
+        contents:
+          - href: docs/templates/index.html
+            text: "テンプレートカタログ"
+      - section: "運用・検証"
+        contents:
+          - href: docs/reference/cloudflare-pages.html
+            text: "Cloudflare Pages 検証"
+          - href: docs/reference/note-format-persistence.html
+            text: "ノート形式の保存検証"
+          - href: docs/reference/colab-guide.html
+            text: "Colab 完全ガイド"
+      - section: "参考（別系統）"
+        contents:
+          - href: docs/reference/mdv.html
+            text: "MDV とは"
+          - href: docs/reference/mdv-qmd-comparison.html
+            text: ".mdv と .qmd の詳細比較"
 
 format:
   html:

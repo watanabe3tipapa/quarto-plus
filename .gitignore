@@ -8,6 +8,7 @@ adoc-pages/
 /.quarto/
 
 **/*.quarto_ipynb
+**/*_files/
 **/*.ipynb
 !colab/
 !colab/**

@@ -265,6 +265,11 @@ html body:has(#quarto-document-content .hero) #title-block-header {
   display: none;
 }
 
+/* LP では共通サイドバーも隠す（LP 独自のマストヘッドと二重ナビになるため） */
+html body:has(#quarto-document-content .hero) #quarto-sidebar {
+  display: none;
+}
+
 @media (max-width: 640px) {
   #quarto-document-content {
     margin: 22px auto 48px;
