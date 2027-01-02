@@ -110,6 +110,27 @@ body {
   font-weight: 650;
 }
 
+/* harmonize が生成するページ内TOC（#toc、サイドバー配置時） */
+.sidebar #toc {
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  margin-top: 16px;
+  padding-top: 12px;
+}
+
+.sidebar #toc ul {
+  padding-left: 1.1em;
+}
+
+.sidebar #toc a {
+  color: #495057;
+  text-decoration: none;
+}
+
+.sidebar #toc a:hover {
+  color: var(--accent-dark);
+}
+
 /* ==== コンテンツ枠（罫線の無い本文カラム） ==== */
 #quarto-document-content {
   margin: 36px auto 64px;
@@ -252,23 +273,8 @@ body {
   margin: 36px 0;
 }
 
-/* ==== LP（ヒーローを持つページ）専用：共通ナビとタイトルブロックを隠す ==== */
-html body:has(#quarto-document-content .hero) {
-  padding-top: 0;
-}
-
-html body:has(#quarto-document-content .hero) #quarto-header {
-  display: none;
-}
-
-html body:has(#quarto-document-content .hero) #title-block-header {
-  display: none;
-}
-
-/* LP では共通サイドバーも隠す（LP 独自のマストヘッドと二重ナビになるため） */
-html body:has(#quarto-document-content .hero) #quarto-sidebar {
-  display: none;
-}
+/* LP も通常ページも共通レイアウト（ナビバー・サイドバー・タイトルブロック・左TOC）を使う。
+   LP 固有のナビ非表示や全画面グリッドは持たない（quarto-pe に合わせたレイアウト）。 */
 
 @media (max-width: 640px) {
   #quarto-document-content {

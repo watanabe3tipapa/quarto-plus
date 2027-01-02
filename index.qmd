@@ -1,29 +1,16 @@
 ---
 title: "quarto-plus"
+subtitle: "書くときは自由。届けるときは、ひとつに。"
 format:
   html:
-    toc: false
+    toc: true
+    toc-location: left
     css: [themes/lp.css]
 ---
-
-<header class="hero lp2-masthead">
-<div class="lp2-masthead__inner">
-<span class="lp2-brand">quarto-plus</span>
-<nav class="lp2-navlinks" aria-label="主要ナビゲーション">
-<a href="docs/tutorial.html">Tutorial</a>
-<a href="docs/templates/index.html">Templates</a>
-<a href="docs/index.html">Docs</a>
-<a href="docs/reference/colab-guide.html">Colab Guide</a>
-</nav>
-<span class="lp2-tag">v0.4.0 · md / qmd / adoc</span>
-</div>
-</header>
 
 <main class="lp2">
 
 <p class="lp2-eyebrow">MULTI-FORMAT QUARTO PIPELINE · v0.4.0</p>
-
-<h1>書くときは自由。届けるときは、ひとつに。</h1>
 
 <p class="lp2-lead">
 quarto-plus は、`.md` / `.qmd` / `.adoc` を横断する quarto ベースのドキュメント統合パイプラインです。

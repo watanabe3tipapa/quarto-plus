@@ -11,6 +11,8 @@ website:
   title: "quarto-plus"
   site-url: https://watanabe3tipapa.github.io/quarto-plus/
   navbar:
+    background: dark
+    search: true
     left:
       - href: index.html
         text: Home
@@ -20,6 +22,10 @@ website:
         text: Templates
       - href: docs/index.html
         text: Docs
+    right:
+      - href: "https://github.com/watanabe3tipapa/quarto-plus"
+        text: GitHub
+        icon: github
   sidebar:
     style: docked
     title: "目次"
@@ -53,6 +59,8 @@ format:
   html:
     css: themes/site.css
     include-in-header: themes/lp-head.html
+    toc: true
+    toc-location: left
 
 metadata-files: []
 

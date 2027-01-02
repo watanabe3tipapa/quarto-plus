@@ -762,3 +762,16 @@ LP（`index.qmd` / `themes/lp.css`）を [moji-code](https://watanabe3tipapa.git
 - 検証: `npm run build:all` 成功（validate OK 55ページ）。
 
 残課題: チュートリアル等に残る Quarto 1 表記（前提条件「1.3 以降」等、Phase 25 記載）は次回改修で対応する。
+
+## Phase 30: レイアウトを quarto-pe に統一（LP＋全ページ）
+
+日付: 2027-01-02。姉妹リポジトリ quarto-pe の `style(lp): align LP layout with standard pages`（共通ナビ・左サイドバー・左TOC・タイトルブロックを持つ標準レイアウトへ LP を寄せる変更）と同方針に、本サイトの LP と全ページのレイアウトを合わせた。
+
+- `_quarto.yml`: ナビバーに `background: dark`・`search: true`・右側 GitHub リンクを追加し、`format.html` に `toc: true`・`toc-location: left` を設定（quarto-pe と同じキー構成）。
+- LP（`index.qmd`）: 独自マストヘッド（`.hero`）とヒーロー内 `<h1>` を撤去し、見出し文を front matter の `subtitle` へ移した。LP 固有の全画面グリッド・ナビ非表示 CSS（`themes/lp.css` のマストヘッド等約90行、`themes/site.css` の `:has(.hero)` 非表示ルール）を剥がし、カード・ステップ・パイプライン等のセクション装飾のみ残した。版数表記は eyebrow 側に残置。
+- harmonize 側の追随: LP を TOC 除外から外し（`tools/config.mjs` の既定を空に変更）、左TOCの見出し `h2#toc-title` を本文見出しとして扱わないよう除外（自己参照リンク切れの解消）。ネイティブTOCが生成されない LP・adoc ページでは、生成TOCを本文冒頭ではなく左サイドバーへ置くよう変更し、`themes/site.css` にサイドバー内 `#toc` の体裁を追加。
+- 検証: `npm run build:all` 成功（validate OK 55ページ）。Headless Chrome で LP・チュートリアル・adoc ページを撮影し、共通ナビ／左サイドバー／左TOC／タイトルブロックの配置が揃うことを確認。
+
+## Phase 30 追記: レイアウト統一の範囲外としたもの
+
+- quarto-pe の `highlight-style: github`・`code-fold: true`・`code-tools: true`・`execute` 設定は、表示挙動（コード折りたたみ等）にまで及ぶため今回は見送った。揃える場合は別途判断する。

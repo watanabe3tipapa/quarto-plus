@@ -8,6 +8,14 @@ export function makePagePrefix(siteRelHtmlPath) {
 export function collectHeadings($) {
   const headings = [];
   $("h2, h3, h4, h5, h6").each((_, el) => {
+    // 左TOC（toc-location: left）の見出しやナビ内の見出しは本文見出しとして
+    // 扱わない（生成TOCに自己参照エントリが入り、リンク切れになるため）
+    if (
+      $(el).attr("id") === "toc-title" ||
+      $(el).closest('nav#TOC, nav[role="doc-toc"], #toc').length > 0
+    ) {
+      return;
+    }
     const tag = el.tagName.toLowerCase();
     const level = Number(tag.substring(1));
     const text = ($(el).text() || "").trim();

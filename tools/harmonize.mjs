@@ -40,9 +40,16 @@ async function findExistingToc($) {
 function createOwnToc($) {
   let toc = $("#toc");
   if (toc.length === 0) {
-    const main = $("main").first();
-    if (main.length) main.prepend('<div id="toc"></div>');
-    else $("body").prepend('<div id="toc"></div>');
+    // 左サイドバーがあるページではTOCもサイドバーに置く
+    // （ネイティブTOCが生成されないLP・adocページを通常ページと揃える）
+    const sidebar = $("#quarto-sidebar");
+    if (sidebar.length) {
+      sidebar.append('<div id="toc"></div>');
+    } else {
+      const main = $("main").first();
+      if (main.length) main.prepend('<div id="toc"></div>');
+      else $("body").prepend('<div id="toc"></div>');
+    }
     toc = $("#toc");
   }
   return toc;

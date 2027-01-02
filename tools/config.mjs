@@ -17,7 +17,7 @@ export const BASEURL = process.env.QP_BASEURL || "";
 
 export const DEFAULT_TOC_MODE = process.env.QP_TOC_MODE || "auto";
 
-export const TOC_EXCLUDE_PREFIXES = (process.env.QP_TOC_EXCLUDE || "index")
+export const TOC_EXCLUDE_PREFIXES = (process.env.QP_TOC_EXCLUDE || "")
   .split(",")
   .map((s) => s.trim())
   .filter(Boolean);
