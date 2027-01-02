@@ -662,3 +662,72 @@ LP（`index.qmd` / `themes/lp.css`）を [moji-code](https://watanabe3tipapa.git
 ## Phase 24: v0.3.5 バンプ
 
 日付: 2026-12-28。姉妹ツール群の一斉バンプに合わせ、パッチを1つ上げた。Phase 21（LPデザイン寄せ）・Phase 22（サイト共通テーマの寄せ）・Phase 23（パイプライン通し検証）に加え、ドキュメント本文の能動態化と前提条件（Node 22以上等）の是正を含む。
+
+## Phase 25: Quarto 2 対応の途中検証 + Cloudflare Pages / Jupyter / Marimo 親和性検証
+
+日付: 2027-01-02。Quarto 2（`q2`、安定版 2.0.56 + nightly 2.0.57 で確認）への移行作業中に、Cloudflare Pages 利用時のコンポーネント検証（Jupyter カーネル、Marimo）へ進んだ。
+
+### Quarto 2 対応（実施済み）
+
+- `_quarto.yml` にトップレベルの `quarto-required: "^2"` を追加（`project:` 配下ではなくトップレベルが正。配下に置くと Q-5-53 警告が残ることを実測で確認）。
+- Q2 の破壊的変更への追随: `.md` は `project.render` の明示パターンがないと描画されない → `docs/**/*.md` を追加（従来の `docs/` は `.qmd` のみ対象のため、md テンプレート14件が欠落していた）。`package.json` の `build:site` は `q2 render` に変更。
+- パーサ厳格化（Q2）への修正: LP の raw HTML `<pre>` 内の `$` と `#` 行（見出し化して崩れる）→ Markdown フェンスへ移行、`_quarto.yml` の未エスケープ `_` → コードスパン、入れ子フェンスの外側を4バックティック化（mdv 比較ページ）、定義リスト記法の `: ` → `\:`、裸の `[]`（`Item[]`）→ コードスパン、`` ```{mermaid} `` → `` ```mermaid ``（dom-structure 7図、Q2 では図として描画されないため）。
+- adoc ラップ方式の変更: 生成 qmd の `{{< include >}}`（HTML を Markdown として解析し Q-2-9 警告319件超＋`$` 等でパースエラー）を ```{=html} ```` 生埋め込みへ変更。raw HTML は不透明なため画像等のリソース発見もされなくなる問題は、生成 qmd の `resources:` 宣言で解決。
+- 上記により `npm run build:all` 成功（validate OK 54ページ、search 326件）。
+
+### Cloudflare Pages 検証
+
+- 成果物: `wrangler.toml`（`pages_build_output_dir = "dist"`）、`.nvmrc`（22）、`requirements.txt`、`_headers`（セキュリティヘッダー＋`/assets/*` の immutable キャッシュ。`copy-dist` が `dist/` へコピー）、検証ページ `docs/reference/cloudflare-pages.qmd`（docs トップから導線追加）。
+- Pages ビルド設定: イメージ v3 の既定（Node 22 / Python 3.13 / Ruby 3.4 + gem）に対し、ビルドコマンドで q2 2.0.56（`checksums.sha256` 検証つき取得をローカルで実行確認）・asciidoctor・`requirements.txt`・`npm ci` を経て `npm run build:all`。出力先は `dist`。
+- `npx wrangler pages dev dist` で配信確認: トップ 200、`_headers` のセキュリティヘッダー適用を確認、アセットは `Cache-Control: public, max-age=31536000, immutable`、`.html` アクセスは拡張子なし URL へ 308 リダイレクト（Pages の pretty URL 既定、リンクはリダイレクト経由で解決）。
+- 実 Cloudflare アカウントへのデプロイは未実施（要トークン）。`site-url` は GitHub Pages URL のまま。
+
+### Jupyter カーネル × Cloudflare（venv で実測）
+
+- クリーン venv（`jupyter ipykernel matplotlib numpy`）でのダッシュボードレンダリング: 成功。
+- `python3` のみで `python` が PATH に無い条件: kernelspec は発見されるが起動失敗（`failed to spawn kernel process for 'python3': No such file or directory`）。原因は既定 kernelspec の `argv[0]` が文字列 `python` のため。
+- `python3 -m ipykernel install --user --name python3` で登録し直す（`argv[0]` が絶対パスになる）と、`python` 不在でも成功。ビルドコマンドと `requirements.txt`（`ipykernel` 明記）にこの手順を含めた。GitHub Actions 側の pip 行にも `ipykernel` を追加。
+
+### Marimo × Cloudflare（0.26.1 で実測）
+
+- `marimo export html`: `python` 不在 PATH でも成功（Marimo はカーネルを `sys.executable` で起動）。出力 HTML に図が埋め込まれるが、フロントエンド資産は CDN 依存。
+- `marimo export ipynb` → `q2 render`: そのままでは未実行レンダリング（`kernelspec` メタデータ欠落）。注入すると Q2 が実行して図を生成。`--include-outputs` でも単独では未実行。
+- `marimo export html-wasm`: `uv` が PATH にあることが前提（無いとエクスポート開始前に失敗）。単一ファイル版は成功し、ブラウザ上 Pyodide 実行でビルド時カーネル不要。CDN 資産＋インターネット接続が前提。
+
+### 残課題（Quarto 2 移行の未完了分）
+
+- GitHub Actions（`.github/workflows/pages.yml`）の Quarto セットアップは Q1 用 `quarto-actions/setup@v2` のまま（`q2` 前提へ差し替えが必要。`ipykernel` 追加のみ先行実施）。
+- README（日英）の前提条件（Quarto >= 1.3）、チュートリアルの前提条件、Colab ガイド／ノートブックの `quarto --version`・1.6.43 固定は未更新。
+- LP の raw HTML による Q-2-9 警告（319件）が残る（出力は正常。抑制する場合は `diagnostics` 設定の検証が必要）。
+- 版数バンプ（v0.4.0 想定）は上記完了時にまとめて実施する。
+
+## Phase 26: ノート形式の長期保存 + 堅牢性検証（marimo .py / .ipynb / .qmd）
+
+日付: 2027-01-02。Phase 25 の検証を「ファイル形式の長期保存」軸に深掘りし、堅牢性（壊れたときの振る舞い）も加えて実測した。検証ページ `docs/reference/note-format-persistence.qmd` を追加（55ページで `build:all` 成功）。
+
+### 永続性（同一ノートを3形式で実測）
+
+- サイズ: `.qmd` 319 B / Marimo `.py` 638 B / `.ipynb` 70,856 B（出力 base64）。
+- Git 差分（1値変更＋再実行）: `.qmd` 288 B / `.py` 301 B / `.ipynb` 134,039 B。再実行しない `.ipynb` 編集は差分小だが、出力が古いまま固定される（ソースと出力の不整合）。
+- Marimo `.py` は `python nb.py` で素のスクリプトとして実行可能（サーバー不要）。一方 `import` だけではセルは実行されず、実行は `marimo` ランタイム経由。
+- 相互変換: `.py`→`.ipynb`（`marimo export ipynb`、ただし `kernelspec` 欠落で q2 では未実行描画）、`.ipynb`→`.py`（`marimo convert`、リアクティブグラフ復元可）、`.qmd`→`.py`（可）、`.qmd`→`.ipynb`（不可。q2 2.0.56 の `q2 convert --to ipynb` は未実装で、代替は `positron-ipynb` のみ）。
+
+### 堅牢性（意図的に壊して実測）
+
+- エラーセル（独立したゼロ除算セル）: Marimo は終了コード1＋出力内にエラーを明示しつつ独立セルは完走。`.qmd`/`q2` は全体停止し診断にセル位置と `#| error: true` の対処が出る。`.ipynb`/`q2` は終了コード0でエラーが無言消失（成果物上は正常に見える）— 最も注意すべき振る舞いとしてページと結論に明記。
+- 途中切断: `.ipynb` は JSON として開けず全損。`.py` は切断点によっては構文が成立し可読。`.qmd` の未閉フェンスは q2 が終端で閉じて部分描画できた。
+- Git マージ: 別セル同士の編集は3形式ともクリーンにマージできた。再実行を伴う `.ipynb` 編集は差分が巨大化し、競合・マージ後の「新ソース＋旧出力」不整合の温床になる。
+- 版数ずれ: Marimo は `__generated_with` で自己申告。`.ipynb` は `kernelspec` 欠落で無言の未実行描画に、`.qmd` は Q1 記法が Q2 で別意味に化ける（いずれも本文が残っても意味がずれる）。
+
+### 判断
+
+- 正本は `.qmd` / Marimo `.py` のプレーンテキストを Git 管理し出力は再生成。結果ごと固定する用途のみ `.ipynb` / 静的 HTML を成果物とする。
+- 成果物生成時は終了コードと診断ログを確認し、「無言の成功」を前提にしないこと（特に `.ipynb` 経由）。
+
+## Phase 27: v0.4.0 バンプ + CI の q2 化
+
+日付: 2027-01-02。Phase 25〜26 の成果（Quarto 2 移行、Cloudflare Pages 検証、ノート形式の永続性・堅牢性検証）を v0.4.0 として確定する。
+
+- 版数参照箇所を更新: `package.json` / `package-lock.json`、`README.md` / `README_en.md` のバッジ、LP マストヘッドと eyebrow。
+- GitHub Actions の Quarto セットアップを Q1 用 `quarto-actions/setup@v2` から q2 2.0.56 の直接インストール（`checksums.sha256` 検証つき）へ差し替え、Python 依存に `ipykernel install --user`（絶対パス kernelspec）を追加。`QUARTO_PYTHON` は不要になったため除去。
+- 残課題（Phase 25 記載の README 前提条件・チュートリアル・Colab ノートブックの旧表記、LP の Q-2-9 警告抑制）は次期版以降の作業とする。

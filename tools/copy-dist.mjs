@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { globFiles } from "./lib/glob.mjs";
-import { HARMONIZED_DIR, DIST_DIR } from "./config.mjs";
+import { ROOT, HARMONIZED_DIR, DIST_DIR } from "./config.mjs";
 
 async function main() {
   const items = await globFiles(path.join(HARMONIZED_DIR, "**/*"));
@@ -17,6 +17,15 @@ async function main() {
   }
 
   await fs.writeFile(path.join(DIST_DIR, ".nojekyll"), "");
+
+  // Cloudflare Pages 用のカスタムヘッダーをルートからコピーする
+  // (GitHub Pages では無害な静的ファイルとして残るだけ)
+  const headersSrc = path.join(ROOT, "_headers");
+  try {
+    await fs.copyFile(headersSrc, path.join(DIST_DIR, "_headers"));
+  } catch {
+    // _headers が無い場合は何もしない
+  }
 
   console.log(`copy-dist: ${copied} files -> ${DIST_DIR}`);
 }

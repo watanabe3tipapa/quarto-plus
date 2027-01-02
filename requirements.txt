@@ -1,0 +1,6 @@
+# Dashboard テンプレートの Python チャンク実行に必要な依存
+# (Cloudflare Pages / GitHub Actions のビルド時に pip install する)
+jupyter
+ipykernel
+matplotlib
+numpy

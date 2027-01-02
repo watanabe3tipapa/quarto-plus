@@ -232,7 +232,7 @@ filters:
 | qmd → docx | `quarto render file.qmd --to docx` |
 | ipynb → HTML（実行あり） | `quarto render file.ipynb --to html --execute` |
 | プレビュー（ローカル想定） | `quarto preview file.qmd` |
-| プロジェクト全体をレンダリング | `quarto render`（_quarto.yml があるディレクトリで） |
+| プロジェクト全体をレンダリング | `q2 render`（`_quarto.yml` があるディレクトリで） |
 | ipynb ↔ qmd 変換 | `quarto convert file.ipynb` / `quarto convert file.qmd` |
 | バージョン確認 | `quarto --version` |
 

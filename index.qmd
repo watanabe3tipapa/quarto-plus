@@ -15,13 +15,13 @@ format:
 <a href="docs/index.html">Docs</a>
 <a href="docs/reference/colab-guide.html">Colab Guide</a>
 </nav>
-<span class="lp2-tag">v0.3.5 · md / qmd / adoc</span>
+<span class="lp2-tag">v0.4.0 · md / qmd / adoc</span>
 </div>
 </header>
 
 <main class="lp2">
 
-<p class="lp2-eyebrow">MULTI-FORMAT QUARTO PIPELINE · v0.3.5</p>
+<p class="lp2-eyebrow">MULTI-FORMAT QUARTO PIPELINE · v0.4.0</p>
 
 <h1>書くときは自由。届けるときは、ひとつに。</h1>
 
@@ -116,8 +116,12 @@ quarto-plus は、`.md` / `.qmd` / `.adoc` を横断する quarto ベースの�
 <li><span class="lp2-step-num">3</span><div><h3>確認する</h3><p><code>dist/</code> の出力と検証結果を確認します。</p></div></li>
 <li><span class="lp2-step-num">4</span><div><h3>公開する</h3><p>GitHub Actions が GitHub Pages へ自動デプロイします。</p></div></li>
 </ol>
-<pre><code>$ npm run build:all
-# adoc → html / quarto render → merge → harmonize → asset-sync → validate → dist/</code></pre>
+
+```text
+$ npm run build:all
+# adoc → html / quarto render → merge → harmonize → asset-sync → validate → dist/
+```
+
 </section>
 
 <section class="lp2-section">

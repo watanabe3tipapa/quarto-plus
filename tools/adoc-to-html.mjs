@@ -47,17 +47,39 @@ async function extractFragmentAndWrap(adocPath) {
   await fs.mkdir(path.dirname(fragHtml), { recursive: true });
   await fs.writeFile(fragHtml, fragment);
 
-  const fragRelFromQmd = path.relative(path.dirname(qmd), fragHtml);
   const cssRelFromQmd = path.relative(path.dirname(qmd), path.join(THEMES_DIR, "adoc.css"));
 
+  // Local media referenced from the fragment must be declared as document
+  // resources: a raw-HTML block is opaque to Quarto 2, so it no longer
+  // discovers and copies `img`/`source` files the way the old include did.
+  const mediaRefs = new Set();
+  const mediaScope = content.length ? content : $("body");
+  mediaScope
+    .find("img[src], source[src], video[src], video[poster], audio[src]")
+    .each((_, el) => {
+      const ref =
+        $(el).attr("src") ?? $(el).attr("poster");
+      if (!ref || /^(https?:)?\/\//i.test(ref) || ref.startsWith("data:") || ref.startsWith("#")) return;
+      mediaRefs.add(ref.split("#")[0]);
+    });
+  const resourcesYaml =
+    mediaRefs.size === 0
+      ? ""
+      : `resources:\n${[...mediaRefs].map((r) => `  - "${r.replaceAll('"', '\\"')}"`).join("\n")}\n`;
+
+  // Asciidoctor fragment is HTML, not Markdown. Embed it in a raw-HTML block
+  // instead of `{{< include >}}`: Quarto 2 parses included HTML as Markdown,
+  // which warns per tag (Q-2-9) and fails on characters such as `$`.
   const qmdContent = `---
 title: "${(title || rel).replaceAll('"', '\\"')}"
 format:
   html:
     css: ${cssRelFromQmd}
----
+${resourcesYaml}---
 
-{{< include ${fragRelFromQmd} >}}
+\`\`\`\`{=html}
+${fragment}
+\`\`\`\`
 `;
 
   await fs.mkdir(path.dirname(qmd), { recursive: true });

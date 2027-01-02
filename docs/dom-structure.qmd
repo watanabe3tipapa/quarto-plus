@@ -8,7 +8,7 @@ quarto-plus が正規化（harmonize）する HTML の DOM 構造を解説しま
 
 harmonize は各ページの HTML を「見出しID・目次・リンク・画像参照」の4点で正規化します。
 
-```{mermaid}
+```mermaid
 flowchart LR
     A[.md / .qmd] --> R[quarto render]
     B[.adoc] --> C[asciidoctor]
@@ -30,7 +30,7 @@ flowchart LR
 
 正規化後の HTML は大きく3つの領域（ナビゲーション／本文／`script`）を持ちます。ページタイトル（`h1`）は目次の対象外です。
 
-```{mermaid}
+```mermaid
 flowchart TB
     subgraph BODY[body]
         direction TB
@@ -56,7 +56,7 @@ flowchart TB
 
 すべての見出し `h2..h6` は「ページプレフィックス + slug」の一意な ID を持ちます。ID は要素の `id` と `data-anchor-id` の両方に設定します（`data-anchor-id` は quarto の AnchorJS が参照する属性）。
 
-```{mermaid}
+```mermaid
 flowchart LR
     PATH["docs/templates/md/advanced.html"] --> PREFIX["pagePrefix = docs-templates-md-advanced"]
     H["見出し: 節: なぜ階層を揃えるのか"] --> SLUG["romanize_slug → na_wo_erunoka"]
@@ -85,7 +85,7 @@ slug の生成ルールは次のとおりです。
 
 目次は `h2` を深さ0として、`h3` 以上は1段深い `<ul>` にネストします。`h2` を飛ばして `h4` が現れた場合も、直前の親にネストします。
 
-```{mermaid}
+```mermaid
 flowchart TB
     TOC[div#toc] --> UL[ul.toc]
     UL --> L1[li: h2 A]
@@ -123,7 +123,7 @@ flowchart TB
 
 harmonize はリンクを 3 段階のフォールバックで解決します。
 
-```{mermaid}
+```mermaid
 flowchart TD
     FRAG["href='#フラグメント'"] --> A{"idMap に一致?"}
     A -- はい --> R1["#finalId"]
@@ -142,7 +142,7 @@ flowchart TD
 
 ページをまたぐ参照は対象ページの ID を解決します。
 
-```{mermaid}
+```mermaid
 flowchart LR
     A["docs/index.html の<br/>href='templates/md/advanced.html#節: なぜ階層を揃えるのか'"] --> B["advanced.html の idMap/textMap"]
     B --> C["href='templates/md/advanced.html#docs-templates-md-advanced-na_wo_erunoka'"]
@@ -160,7 +160,7 @@ flowchart LR
 <img src="assets/c414cd0e...-adoc-sample.png">
 ```
 
-```{mermaid}
+```mermaid
 flowchart LR
     IMG[img src] --> RESOLVE[実体パスを解決] --> HASH[sha256 ハッシュ計算]
     HASH --> COPY[assets/&lt;sha&gt;-&lt;basename&gt; へコピー]

@@ -39,17 +39,25 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install python deps
-        run: pip install jupyter matplotlib numpy
+        run: |
+          pip install jupyter ipykernel matplotlib numpy
+          python3 -m ipykernel install --user --name python3
 
-      - name: Setup Quarto
-        uses: quarto-dev/quarto-actions/setup@v2
+      - name: Setup Quarto 2 (q2)
+        run: |
+          mkdir -p $HOME/.local/bin
+          curl -fsSL -o /tmp/q2.tar.gz https://github.com/quarto-dev/q2/releases/download/v2.0.56/q2-2.0.56-linux_amd64.tar.gz
+          curl -fsSL -o /tmp/checksums.sha256 https://github.com/quarto-dev/q2/releases/download/v2.0.56/checksums.sha256
+          (cd /tmp && grep "q2-2.0.56-linux_amd64.tar.gz$" checksums.sha256 | sed "s/q2-2.0.56-linux_amd64.tar.gz/q2.tar.gz/" | sha256sum -c -)
+          tar -xzf /tmp/q2.tar.gz -C /tmp
+          install -m 755 /tmp/q2 $HOME/.local/bin/q2
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          q2 --version
 
       - name: Install deps
         run: npm ci
 
       - name: Build site
-        env:
-          QUARTO_PYTHON: python3
         run: npm run build:all
 
       - name: Configure Pages

@@ -1,0 +1,65 @@
+---
+title: "Cloudflare Pages へのデプロイ検証"
+---
+
+quarto-plus の出力は `dist/` の静的ファイル一式なので、そのまま Cloudflare Pages で配信できます。このページは、Pages のビルド環境で `npm run build:all` を通すために必要な設定と、Jupyter カーネルおよび Marimo との親和性を実測した結果をまとめたものです。既定の公開経路は GitHub Pages のままで、Cloudflare は代替経路として検証済みの手順を用意しています。
+
+## ビルド設定
+
+Pages プロジェクトの Settings で次のように指定します。
+
+| 項目 | 値 |
+|---|---|
+| Root directory | `/`（空欄） |
+| Build command | 下記のワンライナー |
+| Build output directory | `dist` |
+| Node.js | `.nvmrc` の `22`（イメージ既定も 22 系） |
+| Python | イメージ既定の 3.13 系（`requirements.txt` を導入） |
+| Ruby | イメージ既定 + `gem install asciidoctor` |
+
+ビルドコマンドは、Quarto 2（`q2` バイナリ）・AsciiDoctor・Python 依存を入れたうえで通常のパイプラインを実行します。
+
+```text
+mkdir -p ~/.local/bin && curl -fsSL -o /tmp/q2.tar.gz https://github.com/quarto-dev/q2/releases/download/v2.0.56/q2-2.0.56-linux_amd64.tar.gz && curl -fsSL -o /tmp/checksums.sha256 https://github.com/quarto-dev/q2/releases/download/v2.0.56/checksums.sha256 && (cd /tmp && grep "q2-2.0.56-linux_amd64.tar.gz$" checksums.sha256 | sed "s/q2-2.0.56-linux_amd64.tar.gz/q2.tar.gz/" | sha256sum -c -) && tar -xzf /tmp/q2.tar.gz -C /tmp && install -m 755 /tmp/q2 ~/.local/bin/q2 && gem install asciidoctor && pip install -r requirements.txt && python3 -m ipykernel install --user --name python3 && npm ci && PATH="$HOME/.local/bin:$PATH" npm run build:all
+```
+
+- `q2` は Quarto 2 のバイナリ名です（Quarto 1 と同居できるよう `quarto` ではなく `q2` として配布されます）。プロジェクトは `_quarto.yml` で `quarto-required: "^2"` と宣言しています。
+- ダウンロードしたアーカイブは公式の `checksums.sha256` で検証してから展開します（検証コマンド単体でも確認済み）。
+- Pages のビルド上限は 20 分・メモリ約 8 GB とされています。本サイトのビルド（53 ページ、うちダッシュボード 10 ページの実行つき）はこの範囲に十分収まります。
+
+リポジトリには Pages 用の補助ファイルも置いています。
+
+- `wrangler.toml` — プロジェクト名と出力先（`pages_build_output_dir = "dist"`）。ローカル検証は `npx wrangler pages dev dist` で行えます
+- `_headers` — セキュリティヘッダーとハッシュ済みアセットの長期キャッシュ設定。`copy-dist` が `dist/` ルートへコピーし、Pages が自動で適用します
+
+## Jupyter カーネルとの親和性（実測）
+
+ダッシュボードテンプレートの Python チャンクはビルド時に Jupyter カーネルで実行されます（配信時は静的 HTML のみで、ランタイムに Python は不要です）。クリーンな仮想環境を作り、Pages のビルド環境に近い条件で検証しました。
+
+| 条件 | 結果 |
+|---|---|
+| `pip install jupyter ipykernel matplotlib numpy` 済みの環境でレンダリング | 成功（セル出力と図が生成される） |
+| `python3` のみ存在し `python` が PATH に無い環境 | 失敗（カーネル起動エラー: `failed to spawn kernel process for 'python3': No such file or directory`） |
+| `python3 -m ipykernel install --user --name python3` で登録し直した環境（`python` 不在のまま） | 成功 |
+
+原因は、カーネルスペック（`kernel.json`）の既定の `argv[0]` が文字列 `python` になっていることです。`python3 -m ipykernel install` で登録し直すと `argv[0]` が絶対パスになるため、`python` の有無に依存しなくなります。上のビルドコマンドにこの登録を含めているのはそのためです。`requirements.txt` には `ipykernel` を明記しています（`jupyter` メタパッケージだけではカーネル本体が入らない環境があるため）。
+
+## Marimo との親和性（実測）
+
+[Marimo](https://marimo.io)（リアクティブな Python ノートブック、`marimo` 0.26.1 で検証）について、同じ条件で 3 経路を確認しました。
+
+| 経路 | 結果 |
+|---|---|
+| `marimo export html` | 成功。`python` が PATH に無い環境でも実行でき、出力 HTML にグラフが埋め込まれます（Marimo は自身のカーネルを `sys.executable` で起動するため） |
+| `marimo export ipynb` → `q2 render` | そのままでは未実行（コード表示のみ）になります。エクスポートされた notebook には `kernelspec` のメタデータが無いためです。`kernelspec` を注入すると Q2 が実行し、図も生成されます |
+| `marimo export html-wasm` | 成功（単一ファイル版）。ブラウザ上で Pyodide により実行されるため、ビルド時のカーネルもサーバーも不要です。ただし CDN から資産を読み込むためインターネット接続が前提になります |
+
+Marimo を quarto-plus に組み込む場合は、ビルド前段で `marimo export html` により静的 HTML を生成し、`dist/` の静的ページとして配置するのが素直です（Quarto のパイプラインには通しません）。`html-wasm` はインタラクティブ性を優先する場合の選択肢で、CDN 依存と引き換えに実行環境そのものを配布できます。
+
+## 制約と既知の注意点
+
+- 実 Cloudflare アカウントへのデプロイは未実施です（検証はローカルでのビルド再現と `wrangler pages dev` による配信確認まで）。Pages プロジェクトの作成と初回デプロイはダッシュボードまたは Wrangler から行ってください。
+- `site-url` は GitHub Pages の URL のままです。Cloudflare へ完全に移行する場合は `_quarto.yml` の `site-url` を変更してください（`sitemap.xml` と canonical が影響を受けます）。
+- `q2` のバージョンは検証時点の安定版 `2.0.56` に固定しています。更新時は `checksums.sha256` の検証コマンドごと差し替えてください。
+- `marimo export html` の出力はフロントエンド資産を CDN から読み込みます。オフライン配信や厳格な CSP を課す場合は注意してください。
+- Pages は拡張子なし URL を優先し、`.html` へのアクセスを 308 で拡張子なしへリダイレクトします（ローカルの `wrangler pages dev` で確認）。サイト内のリンクは `.html` 形式のままですが、リダイレクト経由で解決されます。

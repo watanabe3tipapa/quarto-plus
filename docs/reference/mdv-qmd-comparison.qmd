@@ -11,10 +11,10 @@ Markdownベースのデータ可視化フォーマットを、設計思想から
 ## 1. 概要：ふたつのフォーマット
 
 **MDV（.mdv）**
-: Markdown Data & Visualization の略。Markdown の厳密なスーパーセットとして、チャート・KPIカード・テーブルなどを宣言的な記法で埋め込めるレポートフォーマット。コードを書かなくてもデータ可視化が可能です。
+\: Markdown Data & Visualization の略。Markdown の厳密なスーパーセットとして、チャート・KPIカード・テーブルなどを宣言的な記法で埋め込めるレポートフォーマット。コードを書かなくてもデータ可視化が可能です。
 
 **Quarto（.qmd）**
-: Posit（旧 RStudio）が開発するオープンソースの科学・技術出版システム。Python / R / Julia / Observable のコードを実行し、その結果（グラフや表）を文書に埋め込みます。再現可能なレポート作成が核心です。
+\: Posit（旧 RStudio）が開発するオープンソースの科学・技術出版システム。Python / R / Julia / Observable のコードを実行し、その結果（グラフや表）を文書に埋め込みます。再現可能なレポート作成が核心です。
 
 どちらも「Markdown をベースにして、データやグラフを埋め込めるフォーマット」という点で共通しています。しかし、**グラフをどうやって作るか**という点で本質的な違いがあります。
 
@@ -40,7 +40,7 @@ Quarto の核心は「**コードとその結果を一体化した再現可能�
 
 **`.mdv`（宣言的）:**
 
-```mdv
+````mdv
 ---
 title: Q1 Report
 theme: report
@@ -58,11 +58,11 @@ x, y
 A, 10
 B, 20
 ```
-```
+````
 
 **`.qmd`（コード実行）**  — 以下は表示用の例です（実際には実行されません）:
 
-```markdown
+````markdown
 ---
 title: "Q1 Report"
 format: html
@@ -77,13 +77,13 @@ fig, ax = plt.subplots()
 ax.bar(["A", "B"], [10, 20])
 plt.show()
 ```
-```
+````
 
 ### 3.2 データの参照方法
 
 **`.mdv`（データ参照は front-matter で）:**
 
-```mdv
+````mdv
 ---
 data:
   sales: ./data/sales.csv
@@ -94,11 +94,11 @@ data=sales
 x=month
 y=revenue
 ```
-```
+````
 
 **`.qmd`（データ参照はコードで）**  — 以下は表示用の例です（実際には実行されません）:
 
-```markdown
+````markdown
 ```python
 import pandas as pd
 
@@ -108,7 +108,7 @@ import plotly.express as px
 fig = px.line(sales, x="month", y="revenue")
 fig.show()
 ```
-```
+````
 
 ### 3.3 構文の違いの要点
 

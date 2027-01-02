@@ -14,7 +14,7 @@ tags: [api]
 | `id` | string | はい | 一意識別子 |
 | `status` | string | はい | `pending` / `paid` / `cancelled` |
 | `total` | number | はい | 合計金額（円） |
-| `items` | Item[] | はい | 注文商品 |
+| `items` | `Item[]` | はい | 注文商品 |
 
 ### Item
 

@@ -1,0 +1,6 @@
+# Cloudflare Pages 用設定 (静的出力 dist/ を配信する)
+# Pages ダッシュボードの Build settings と併用する想定。
+# ローカル検証: npx wrangler pages dev dist
+name = "quarto-plus"
+pages_build_output_dir = "dist"
+compatibility_date = "2025-01-01"

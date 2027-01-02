@@ -1,6 +1,6 @@
 {
   "name": "quarto-plus",
-  "version": "0.3.5",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "description": "quarto-based multi-format (.md/.qmd/.adoc) documentation site pipeline",
@@ -8,7 +8,7 @@
     "clean:adoc": "rm -rf build/adoc-html build/adoc-frag adoc-pages",
     "build:adoc": "node tools/adoc-to-html.mjs",
     "clean:site": "rm -rf build/site",
-    "build:site": "quarto render",
+    "build:site": "q2 render",
     "merge:adoc": "node tools/merge-adoc.mjs",
     "clean:harmonized": "rm -rf build/site-harmonized",
     "harmonize": "node tools/harmonize.mjs",
